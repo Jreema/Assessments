@@ -1,0 +1,68 @@
+-- Question 5 A
+
+SELECT DISTINCT s.Name 
+FROM Orders o 
+INNER JOIN SalesPerson s 
+	ON s.SalesPersonId = o.SalesPersonId
+INNER JOIN Customer c 
+	ON c.CustomerId = o.CustomerId
+WHERE c.CustomerName = 'George';
+
+
+-- Question 5 B
+
+SELECT DISTINCT s.Name 
+FROM Orders o 
+INNER JOIN SalesPerson s 
+	ON s.SalesPersonId = o.SalesPersonId
+INNER JOIN Customer c 
+	ON c.CustomerId = o.CustomerId
+WHERE c.CustomerName != 'George';
+
+
+--Question 5 C
+
+SELECT s.Name , count(*) AS OrderCount
+FROM Orders o 
+INNER JOIN SalesPerson s 
+	ON s.SalesPersonId = o.SalesPersonId
+GROUP BY s.Name
+HAVING count(*) >= 2;
+
+
+
+-- Question 6 A
+
+SELECT Name
+FROM SalesPerson
+ORDER BY Salary DESC
+OFFSET 2 ROWS       
+FETCH NEXT 1 ROWS ONLY;  
+
+
+-- Question 6 B
+
+CREATE TABLE BigOrders (
+    CustomerID INT PRIMARY KEY,
+    TotalOrderValue DECIMAL(18, 2)  -- to store monetary values accurately
+);
+
+INSERT INTO BigOrders (CustomerID, TotalOrderValue)
+SELECT 
+    CustomerID,
+    SUM(NumberOfUnits * CostOfUnit) AS TotalOrderValue
+FROM Orders
+GROUP BY CustomerID
+HAVING SUM(NumberOfUnits * CostOfUnit) > 1000;
+
+
+
+--  Question 6 C
+
+SELECT 
+    YEAR(OrderDate) AS OrderYear,
+    MONTH(OrderDate) AS OrderMonth,
+    SUM(NumberOfUnits) AS TotalAmountOfOrders
+FROM Orders
+GROUP BY YEAR(OrderDate), MONTH(OrderDate)
+ORDER BY YEAR(OrderDate) DESC, MONTH(OrderDate) DESC;

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Triangle area (Question 3)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      #output {
+        margin-top: 10px;
+        font-weight: bold;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Enter the first number</h2>
+    <input
+      type="number"
+      id="firstNum"
+      name="firstNum"
+      placeholder="Type a number"
+    />
+    <h2>Enter the second number</h2>
+    <input
+      type="number"
+      id="secondNum"
+      name="secondNum"
+      placeholder="Type a number"
+    />
+    <h2>Enter the third number</h2>
+    <input
+      type="number"
+      id="thirdNum"
+      name="thirdNum"
+      placeholder="Type a number"
+    />
+    <button id="button">Submit</button>
+
+    <script>
+      const firstInput = document.getElementById("firstNum");
+      const secondInput = document.getElementById("secondNum");
+      const thirdInput = document.getElementById("thirdNum");
+      const submitButton = document.getElementById("button");
+
+      // https://byjus.com/maths/area-of-a-triangle/#:~:text=What%20is%20the%20Area%20of,2%20%C3%97%20b%20%C3%97%20h.
+      submitButton.addEventListener("click", () => {
+        const firstNum = Number(firstInput.value);
+        const secondNum = Number(secondInput.value);
+        const thirdNum = Number(thirdInput.value);
+        if (
+          firstNum <= 0 ||
+          secondNum <= 0 ||
+          thirdNum <= 0 ||
+          firstNum + secondNum <= thirdNum ||
+          firstNum + thirdNum <= secondNum ||
+          secondNum + thirdNum <= firstNum
+        ) {
+          alert("Invalid triangle Exception");
+        } else {
+          // https://www.cuemath.com/measurement/area-of-triangle-with-3-sides/
+          const s = (firstNum + secondNum + thirdNum) / 2;
+          const result = Math.sqrt(
+            s * (s - firstNum) * (s - secondNum) * (s - thirdNum)
+          );
+          alert(`Area of the triangle is ${result}`);
+        }
+      });
+    </script>
+  </body>
+</html>
